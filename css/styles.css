@@ -1,0 +1,220 @@
+/* CSS変数（カラースキーム） */
+:root {
+  /* カラーパレット */
+  --color-primary: #4a90e2;
+  --color-primary-dark: #357abd;
+  --color-secondary: #95a5a6;
+  --color-danger: #e74c3c;
+  --color-success: #2ecc71;
+  --color-warning: #f39c12;
+  
+  /* 優先度カラー */
+  --color-priority-high: #e74c3c;
+  --color-priority-medium: #f39c12;
+  --color-priority-low: #3498db;
+  
+  /* 背景色 */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8f9fa;
+  --color-bg-tertiary: #e9ecef;
+  
+  /* テキストカラー */
+  --color-text-primary: #2c3e50;
+  --color-text-secondary: #7f8c8d;
+  --color-text-disabled: #bdc3c7;
+  
+  /* ボーダー */
+  --color-border: #dee2e6;
+  --color-border-focus: #4a90e2;
+  
+  /* フォント */
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+  
+  /* スペーシング */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* ボーダー半径 */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  
+  /* シャドウ */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.15);
+  
+  /* トランジション */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+}
+
+/* ダークモード（将来実装用） */
+[data-theme="dark"] {
+  --color-bg-primary: #1a1a1a;
+  --color-bg-secondary: #2d2d2d;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b0b0b0;
+}
+
+/* リセット */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ベーススタイル */
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+  line-height: 1.6;
+}
+
+/* レイアウト */
+.header {
+  background-color: var(--color-bg-primary);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.header__stats {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.header__stats span {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--border-radius-sm);
+}
+
+.stats--warning {
+  color: var(--color-danger);
+  font-weight: var(--font-weight-bold);
+}
+
+.main {
+  padding: var(--spacing-lg);
+  min-height: calc(100vh - 200px);
+}
+
+.control-panel {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-box,
+.filter-box,
+.sort-box {
+  flex: 1;
+  min-width: 150px;
+}
+
+.task-list-container {
+  width: 100%;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-list__empty {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+}
+
+.footer {
+  background-color: var(--color-bg-primary);
+  padding: var(--spacing-md);
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-top: var(--spacing-xl);
+}
+
+/* スクリーンリーダー用 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* レスポンシブデザイン */
+
+/* モバイル（767px以下） */
+@media (max-width: 767px) {
+  .control-panel {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .search-box,
+  .filter-box,
+  .sort-box {
+    width: 100%;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: flex-start;
+  }
+
+  .header__stats {
+    flex-wrap: wrap;
+  }
+
+  .main {
+    padding: var(--spacing-md);
+  }
+}
+
+/* タブレット（768px～1199px） */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .control-panel {
+    flex-wrap: wrap;
+  }
+}
+
+/* デスクトップ（1200px以上） */
+@media (min-width: 1200px) {
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
